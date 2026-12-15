@@ -36,11 +36,10 @@ main {margin-top:clamp(42px,8svh,88px)}
 .profile {display:grid;grid-template-columns:1fr 26%;gap:0 40px;align-items:center}
 .profile img {display:block;grid-column:2;width:100%;height:auto;border-radius:3px}
 h1,h2,h3 {font-weight:var(--weight);letter-spacing:var(--spacing);text-wrap:balance;margin:0;line-height:1.15}
-h1 {font-size:clamp(51px,4.2vw,60px)}
-.profile h1 {align-self:end;margin-bottom:clamp(16px,1.5vw,23px)}
-.profile p {margin:0}
-.bio {font-size:clamp(22px,1.7vw,25px);line-height:1.4;max-width:none;text-wrap:balance;letter-spacing:-.009em}
-.contact {font-size:clamp(18px,1.35vw,20px);line-height:1.5;align-self:start;padding-top:clamp(21px,1.8vw,27px);overflow-wrap:anywhere}
+.profile h1 {font-size:38px;align-self:end;margin-bottom:clamp(16px,1.5vw,23px)}
+.profile p {font-size:18px;margin:0}
+.bio {line-height:1.4;max-width:none;text-wrap:balance;letter-spacing:-.009em}
+.contact {line-height:1.5;align-self:start;padding-top:clamp(21px,1.8vw,27px);overflow-wrap:anywhere}
 .entry {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px 28px;text-decoration:none;font-size:clamp(22px,1.7vw,25px);line-height:1.4}
 .entry h1 {font:inherit;letter-spacing:normal}
 time {font-size:clamp(16px,1.25vw,18px);white-space:nowrap}
@@ -63,11 +62,10 @@ hr {margin:2.6em 0;border:0;border-top:1px solid #000}
 @media(max-width:750px) {
  body {width:calc(100% - 60px);padding-top:32px}
  .profile {gap:0 26px}
- .bio {font-size:calc(18px * var(--scale));max-width:340px}
+ .bio {max-width:340px}
  .profile img {align-self:center}
  main {margin-top:50px}
  .entry {font-size:calc(18px * var(--scale))}
- .contact {font-size:calc(15px * var(--scale))}
 }
 @media(max-width:560px) {
  body {width:calc(100% - 44px);padding-top:clamp(20px,4svh,42px)}
@@ -77,7 +75,7 @@ hr {margin:2.6em 0;border:0;border-top:1px solid #000}
  .profile {grid-template-columns:1fr 29%;gap:0 15px}
  .intro {display:contents}
  .profile img {grid-row:1;grid-column:2}
- .profile h1 {font-size:calc(clamp(34px,10.5vw,45px) * var(--scale));margin:0;align-self:center}
+ .profile h1 {margin:0;align-self:center}
  .profile p {grid-column:1/-1}
  .bio {padding-top:26px;max-width:340px}
  .contact {padding-top:15px}
@@ -91,6 +89,7 @@ hr {margin:2.6em 0;border:0;border-top:1px solid #000}
   .entry h1 {max-width:14em}
 }
 @media(max-width:359px){
+  .contact {letter-spacing:-.012em}
   figure .chart-title {font-size:.875rem;letter-spacing:-.01em}
   .results table {font-size:.7rem}
   .results th,.results td {padding-inline:.16em}
