@@ -283,7 +283,7 @@
 </svg>
 </div>
 <div class="axis">Reinforcement learning steps</div>
-<figcaption>Continued RL starts from the same step 180 checkpoint. It scored 16.28% in round one and 14.65% when I re-evaluated it with a lower per-turn token limit for round two.</figcaption>
+<figcaption>The two rounds used separate configs.</figcaption>
 </figure>
 <p>Before undergoing any reinforcement learning, the mid-trained model outperformed the step 180 checkpoint by 2.08 percentage points in pass@1. Mid-training on distilled notes and successful trajectories provided a strong initialization for subsequent post-training. The mid-trained model led both continued reinforcement learning and on-policy distillation at every evaluated checkpoint.</p>
 <h2 id="the-bigger-picture">The Bigger Picture</h2>
