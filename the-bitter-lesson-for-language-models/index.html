@@ -6,24 +6,22 @@
   <title>The Bitter Lesson for Language Models — Frank Li</title>
   <meta name="description" content="Can language models learn from what they discover during reinforcement learning? Frank Li tests a feedback loop between search and learning in 24 synthetic worlds.">
   <link rel="canonical" href="https://frankli7.github.io/the-bitter-lesson-for-language-models/">
-  <link rel="icon" type="image/svg+xml" href="../mark.svg">
-  <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.css?v=2">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css?v=3">
 </head>
 <body>
-  <header class="masthead">
-    <a class="monogram" href="../" aria-label="Frank Li home"><img src="../mark.svg" alt="" width="40" height="36"></a>
+  <header>
+    <div class="name"><a href="../">Frank Li</a></div>
     <nav aria-label="Main">
       <a href="../">Home</a>
-      <a href="../blog/" aria-current="location">Blog</a>
+      <a id="blog" href="../blog/" aria-current="location">Blog</a>
     </nav>
   </header>
 <main>
 <article>
-<header>
 <h1 id="the-bitter-lesson-for-language-models">The Bitter Lesson for Language Models</h1>
-<div class="byline"><a rel="author" href="../">Frank Li</a><time datetime="2026-12-15">December 15, 2026</time></div>
-</header>
+<time datetime="2026-12-15">December 15, 2026</time>
 <h2 id="search-and-learning">Search and Learning</h2>
 <p>In “<a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>,” Richard Sutton argues that the most enduring methods in AI are those that scale best with computation. He identifies search and learning as the two most important classes of such methods.</p>
 <p><a href="https://www.nature.com/articles/nature24270">AlphaGo Zero</a> is a great example of a method that was able to scale compute in both search and learning. AlphaGo Zero scaled search through Monte Carlo tree search, which was guided by the neural network's policy over promising moves. With a balance between exploration and exploitation, the search could discover new moves that were more favorable.</p>
@@ -49,102 +47,102 @@
 
 <div role="img" aria-label="First-round validation pass@1 rose from 1.82% at initialization to 16.28% at step 180.">
 <svg class="plot wide" viewBox="0 0 680 318" aria-hidden="true" fill="none">
-<path d="M45 284.00H658" stroke="#dfe4eb"/>
-<text x="36.00" y="288.00" fill="#586574" text-anchor="end" font-size="13" font-weight="430">0%</text>
-<path d="M45 226.12H658" stroke="#dfe4eb"/>
-<text x="36.00" y="230.12" fill="#586574" text-anchor="end" font-size="13" font-weight="430">4%</text>
-<path d="M45 168.24H658" stroke="#dfe4eb"/>
-<text x="36.00" y="172.24" fill="#586574" text-anchor="end" font-size="13" font-weight="430">8%</text>
-<path d="M45 110.35H658" stroke="#dfe4eb"/>
-<text x="36.00" y="114.35" fill="#586574" text-anchor="end" font-size="13" font-weight="430">12%</text>
-<path d="M45 52.47H658" stroke="#dfe4eb"/>
-<text x="36.00" y="56.47" fill="#586574" text-anchor="end" font-size="13" font-weight="430">16%</text>
-<text x="45.00" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">0</text>
-<text x="113.11" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">20</text>
-<text x="181.22" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">40</text>
-<text x="249.33" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">60</text>
-<text x="317.44" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">80</text>
-<text x="385.56" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">100</text>
-<text x="453.67" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">120</text>
-<text x="521.78" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">140</text>
-<text x="589.89" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">160</text>
-<text x="658.00" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">180</text>
-<path d="M457.07 38V284" stroke="#9aa7bb" stroke-dasharray="3 4"/>
-<text x="451.07" y="199.96" fill="#586574" text-anchor="end" font-size="12.5" font-weight="430">Turn limit raised</text>
-<text x="451.07" y="214.96" fill="#586574" text-anchor="end" font-size="12.5" font-weight="430">5,120 → 7,680 tokens</text>
-<path d="M593.29 38V284" stroke="#9aa7bb" stroke-dasharray="3 4"/>
-<text x="587.29" y="142.08" fill="#586574" text-anchor="end" font-size="12.5" font-weight="430">Curriculum</text>
-<text x="587.29" y="157.08" fill="#586574" text-anchor="end" font-size="12.5" font-weight="430">changed</text>
-<text x="57.00" y="268.62" fill="#245aca" text-anchor="start" font-size="14" font-weight="620">1.82%</text>
-<path d="M45.00 257.62L113.11 219.94" stroke="#245aca" stroke-width="2.4"/>
-<path d="M113.11 219.94L181.22 175.66" stroke="#245aca" stroke-width="2.4"/>
-<path d="M181.22 175.66L249.33 155.88" stroke="#245aca" stroke-width="2.4"/>
-<path d="M249.33 155.88L317.44 127.61" stroke="#245aca" stroke-width="2.4"/>
-<path d="M317.44 127.61L385.56 107.83" stroke="#245aca" stroke-width="2.4"/>
-<path d="M385.56 107.83L453.67 78.62" stroke="#245aca" stroke-width="2.4"/>
-<path d="M453.67 78.62L521.78 69.20" stroke="#245aca" stroke-width="2.4"/>
-<path d="M521.78 69.20L589.89 58.84" stroke="#245aca" stroke-width="2.4"/>
-<path d="M589.89 58.84L658.00 48.48" stroke="#245aca" stroke-width="2.4"/>
-<text x="658.00" y="34.48" fill="#245aca" text-anchor="end" font-size="14.5" font-weight="620">16.28%</text>
-<circle cx="45.00" cy="257.62" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="113.11" cy="219.94" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="181.22" cy="175.66" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="249.33" cy="155.88" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="317.44" cy="127.61" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="385.56" cy="107.83" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="453.67" cy="78.62" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="521.78" cy="69.20" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="589.89" cy="58.84" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="658.00" cy="48.48" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
+<path d="M45 284.00H658" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="288.00" fill="#000" text-anchor="end" font-size="13" font-weight="430">0%</text>
+<path d="M45 226.12H658" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="230.12" fill="#000" text-anchor="end" font-size="13" font-weight="430">4%</text>
+<path d="M45 168.24H658" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="172.24" fill="#000" text-anchor="end" font-size="13" font-weight="430">8%</text>
+<path d="M45 110.35H658" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="114.35" fill="#000" text-anchor="end" font-size="13" font-weight="430">12%</text>
+<path d="M45 52.47H658" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="56.47" fill="#000" text-anchor="end" font-size="13" font-weight="430">16%</text>
+<text x="45.00" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">0</text>
+<text x="113.11" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">20</text>
+<text x="181.22" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">40</text>
+<text x="249.33" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">60</text>
+<text x="317.44" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">80</text>
+<text x="385.56" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">100</text>
+<text x="453.67" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">120</text>
+<text x="521.78" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">140</text>
+<text x="589.89" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">160</text>
+<text x="658.00" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">180</text>
+<path d="M457.07 38V284" stroke="#000" stroke-dasharray="5 5"/>
+<text x="451.07" y="199.96" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">Turn limit raised</text>
+<text x="451.07" y="214.96" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">5,120 → 7,680 tokens</text>
+<path d="M593.29 38V284" stroke="#000" stroke-dasharray="5 5"/>
+<text x="587.29" y="142.08" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">Curriculum</text>
+<text x="587.29" y="157.08" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">changed</text>
+<text x="57.00" y="268.62" fill="#000" text-anchor="start" font-size="14" font-weight="620">1.82%</text>
+<path d="M45.00 257.62L113.11 219.94" stroke="#000" stroke-width="2.4"/>
+<path d="M113.11 219.94L181.22 175.66" stroke="#000" stroke-width="2.4"/>
+<path d="M181.22 175.66L249.33 155.88" stroke="#000" stroke-width="2.4"/>
+<path d="M249.33 155.88L317.44 127.61" stroke="#000" stroke-width="2.4"/>
+<path d="M317.44 127.61L385.56 107.83" stroke="#000" stroke-width="2.4"/>
+<path d="M385.56 107.83L453.67 78.62" stroke="#000" stroke-width="2.4"/>
+<path d="M453.67 78.62L521.78 69.20" stroke="#000" stroke-width="2.4"/>
+<path d="M521.78 69.20L589.89 58.84" stroke="#000" stroke-width="2.4"/>
+<path d="M589.89 58.84L658.00 48.48" stroke="#000" stroke-width="2.4"/>
+<text x="658.00" y="34.48" fill="#000" text-anchor="end" font-size="14.5" font-weight="620">16.28%</text>
+<circle cx="45.00" cy="257.62" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="113.11" cy="219.94" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="181.22" cy="175.66" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="249.33" cy="155.88" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="317.44" cy="127.61" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="385.56" cy="107.83" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="453.67" cy="78.62" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="521.78" cy="69.20" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="589.89" cy="58.84" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="658.00" cy="48.48" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 </svg>
 <svg class="plot narrow" viewBox="0 0 350 254" aria-hidden="true" fill="none">
-<path d="M35 220.00H336" stroke="#dfe4eb"/>
-<text x="26.00" y="224.00" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">0%</text>
-<path d="M35 177.18H336" stroke="#dfe4eb"/>
-<text x="26.00" y="181.18" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">4%</text>
-<path d="M35 134.35H336" stroke="#dfe4eb"/>
-<text x="26.00" y="138.35" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">8%</text>
-<path d="M35 91.53H336" stroke="#dfe4eb"/>
-<text x="26.00" y="95.53" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">12%</text>
-<path d="M35 48.71H336" stroke="#dfe4eb"/>
-<text x="26.00" y="52.71" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">16%</text>
-<text x="35.00" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">0</text>
-<text x="68.44" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">20</text>
-<text x="101.89" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">40</text>
-<text x="135.33" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">60</text>
-<text x="168.78" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">80</text>
-<text x="202.22" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">100</text>
-<text x="235.67" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">120</text>
-<text x="269.11" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">140</text>
-<text x="302.56" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">160</text>
-<text x="336.00" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">180</text>
-<path d="M237.34 38V220" stroke="#9aa7bb" stroke-dasharray="3 4"/>
-<text x="231.34" y="157.05" fill="#586574" text-anchor="end" font-size="11.0" font-weight="430">Turn limit raised</text>
-<text x="231.34" y="172.05" fill="#586574" text-anchor="end" font-size="11.0" font-weight="430">5,120 → 7,680 tokens</text>
-<path d="M304.23 38V220" stroke="#9aa7bb" stroke-dasharray="3 4"/>
-<text x="298.23" y="114.22" fill="#586574" text-anchor="end" font-size="11.0" font-weight="430">Curriculum</text>
-<text x="298.23" y="129.22" fill="#586574" text-anchor="end" font-size="11.0" font-weight="430">changed</text>
-<text x="47.00" y="211.48" fill="#245aca" text-anchor="start" font-size="12.5" font-weight="620">1.82%</text>
-<path d="M35.00 200.48L68.44 172.60" stroke="#245aca" stroke-width="2.4"/>
-<path d="M68.44 172.60L101.89 139.85" stroke="#245aca" stroke-width="2.4"/>
-<path d="M101.89 139.85L135.33 125.21" stroke="#245aca" stroke-width="2.4"/>
-<path d="M135.33 125.21L168.78 104.30" stroke="#245aca" stroke-width="2.4"/>
-<path d="M168.78 104.30L202.22 89.66" stroke="#245aca" stroke-width="2.4"/>
-<path d="M202.22 89.66L235.67 68.05" stroke="#245aca" stroke-width="2.4"/>
-<path d="M235.67 68.05L269.11 61.08" stroke="#245aca" stroke-width="2.4"/>
-<path d="M269.11 61.08L302.56 53.42" stroke="#245aca" stroke-width="2.4"/>
-<path d="M302.56 53.42L336.00 45.75" stroke="#245aca" stroke-width="2.4"/>
-<text x="336.00" y="31.75" fill="#245aca" text-anchor="end" font-size="13.0" font-weight="620">16.28%</text>
-<circle cx="35.00" cy="200.48" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="68.44" cy="172.60" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="101.89" cy="139.85" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="135.33" cy="125.21" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="168.78" cy="104.30" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="202.22" cy="89.66" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="235.67" cy="68.05" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="269.11" cy="61.08" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="302.56" cy="53.42" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="336.00" cy="45.75" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
+<path d="M35 220.00H336" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="224.00" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">0%</text>
+<path d="M35 177.18H336" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="181.18" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">4%</text>
+<path d="M35 134.35H336" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="138.35" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">8%</text>
+<path d="M35 91.53H336" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="95.53" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">12%</text>
+<path d="M35 48.71H336" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="52.71" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">16%</text>
+<text x="35.00" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">0</text>
+<text x="68.44" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">20</text>
+<text x="101.89" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">40</text>
+<text x="135.33" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">60</text>
+<text x="168.78" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">80</text>
+<text x="202.22" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">100</text>
+<text x="235.67" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">120</text>
+<text x="269.11" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">140</text>
+<text x="302.56" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">160</text>
+<text x="336.00" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">180</text>
+<path d="M237.34 38V220" stroke="#000" stroke-dasharray="5 5"/>
+<text x="231.34" y="157.05" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">Turn limit raised</text>
+<text x="231.34" y="172.05" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">5,120 → 7,680 tokens</text>
+<path d="M304.23 38V220" stroke="#000" stroke-dasharray="5 5"/>
+<text x="298.23" y="114.22" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">Curriculum</text>
+<text x="298.23" y="129.22" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">changed</text>
+<text x="47.00" y="211.48" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">1.82%</text>
+<path d="M35.00 200.48L68.44 172.60" stroke="#000" stroke-width="2.4"/>
+<path d="M68.44 172.60L101.89 139.85" stroke="#000" stroke-width="2.4"/>
+<path d="M101.89 139.85L135.33 125.21" stroke="#000" stroke-width="2.4"/>
+<path d="M135.33 125.21L168.78 104.30" stroke="#000" stroke-width="2.4"/>
+<path d="M168.78 104.30L202.22 89.66" stroke="#000" stroke-width="2.4"/>
+<path d="M202.22 89.66L235.67 68.05" stroke="#000" stroke-width="2.4"/>
+<path d="M235.67 68.05L269.11 61.08" stroke="#000" stroke-width="2.4"/>
+<path d="M269.11 61.08L302.56 53.42" stroke="#000" stroke-width="2.4"/>
+<path d="M302.56 53.42L336.00 45.75" stroke="#000" stroke-width="2.4"/>
+<text x="336.00" y="31.75" fill="#000" text-anchor="end" font-size="13.0" font-weight="620">16.28%</text>
+<circle cx="35.00" cy="200.48" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="68.44" cy="172.60" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="101.89" cy="139.85" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="135.33" cy="125.21" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="168.78" cy="104.30" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="202.22" cy="89.66" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="235.67" cy="68.05" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="269.11" cy="61.08" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="302.56" cy="53.42" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="336.00" cy="45.75" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
 </svg>
 </div>
 <div class="axis">Reinforcement learning steps</div>
@@ -209,87 +207,87 @@
 <p>I then conducted a second round of post-training to evaluate whether the models could leverage what they learned from the experiences or from the teacher policy. As a baseline, I continued reinforcement learning from the step 180 checkpoint. All three models underwent 60 updates on the same 1,440 new training prompts in the same order, with identical token budgets.</p>
 <figure>
 <div class="chart-title">Second round of search · Validation pass@1</div>
-<div class="legend"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6.00" cy="6.00" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/></svg>Mid-training on experiences</span><span><svg width="12" height="12" aria-hidden="true"><rect x="1.00" y="1.00" width="10" height="10" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/></svg>Continued RL</span><span><svg width="12" height="12" aria-hidden="true"><path d="M6.00,-0.25l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#b54a18" stroke="white" stroke-width="1.35"/></svg>On-policy distillation</span></div>
+<div class="legend"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6.00" cy="6.00" r="5" fill="#000" stroke="white" stroke-width="1.35"/></svg>Mid-training on experiences</span><span><svg width="12" height="12" aria-hidden="true"><rect x="1.00" y="1.00" width="10" height="10" rx="1" fill="white" stroke="#000" stroke-width="1.6"/></svg>Continued RL</span><span><svg width="12" height="12" aria-hidden="true"><path d="M6.00,-0.25l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#000" stroke="white" stroke-width="1.35"/></svg>On-policy distillation</span></div>
 <div role="img" aria-label="At step 60, validation pass@1 was 18.36% for mid-training on experiences, 17.64% for continued RL and 16.80% for on-policy distillation.">
 <svg class="plot wide" viewBox="0 0 680 318" aria-hidden="true" fill="none">
-<path d="M45 284.00H607" stroke="#dfe4eb"/>
-<text x="36.00" y="288.00" fill="#586574" text-anchor="end" font-size="13" font-weight="430">14%</text>
-<path d="M45 232.40H607" stroke="#dfe4eb"/>
-<text x="36.00" y="236.40" fill="#586574" text-anchor="end" font-size="13" font-weight="430">15%</text>
-<path d="M45 180.80H607" stroke="#dfe4eb"/>
-<text x="36.00" y="184.80" fill="#586574" text-anchor="end" font-size="13" font-weight="430">16%</text>
-<path d="M45 129.20H607" stroke="#dfe4eb"/>
-<text x="36.00" y="133.20" fill="#586574" text-anchor="end" font-size="13" font-weight="430">17%</text>
-<path d="M45 77.60H607" stroke="#dfe4eb"/>
-<text x="36.00" y="81.60" fill="#586574" text-anchor="end" font-size="13" font-weight="430">18%</text>
-<path d="M45 26.00H607" stroke="#dfe4eb"/>
-<text x="36.00" y="30.00" fill="#586574" text-anchor="end" font-size="13" font-weight="430">19%</text>
-<text x="45.00" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">0</text>
-<text x="232.33" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">20</text>
-<text x="419.67" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">40</text>
-<text x="607.00" y="306.00" fill="#586574" text-anchor="middle" font-size="13" font-weight="430">60</text>
-<text x="45.00" y="130.04" fill="#245aca" text-anchor="start" font-size="14" font-weight="620">16.73%</text>
-<path d="M419.67 119.53L607.00 59.06" stroke="#245aca" stroke-width="2.4"/>
-<text x="615.00" y="63.06" fill="#245aca" text-anchor="start" font-size="14" font-weight="620">18.36%</text>
-<circle cx="45.00" cy="143.04" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="419.67" cy="119.53" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="607.00" cy="59.06" r="5" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<path d="M45.00 250.54L232.33 183.35" stroke="#137567" stroke-width="2.4"/>
-<path d="M232.33 183.35L419.67 132.96" stroke="#137567" stroke-width="2.4"/>
-<path d="M419.67 132.96L607.00 96.01" stroke="#137567" stroke-width="2.4"/>
-<text x="615.00" y="100.01" fill="#137567" text-anchor="start" font-size="14" font-weight="620">17.64%</text>
-<rect x="40.00" y="245.54" width="10" height="10" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<rect x="227.33" y="178.35" width="10" height="10" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<rect x="414.67" y="127.96" width="10" height="10" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<rect x="602.00" y="91.01" width="10" height="10" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<path d="M45.00 233.74L232.33 163.20" stroke="#b54a18" stroke-width="2.4"/>
-<path d="M232.33 163.20L419.67 196.79" stroke="#b54a18" stroke-width="2.4"/>
-<path d="M419.67 196.79L607.00 139.68" stroke="#b54a18" stroke-width="2.4"/>
-<text x="615.00" y="143.68" fill="#b54a18" text-anchor="start" font-size="14" font-weight="620">16.80%</text>
-<path d="M45.00,227.49l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
-<path d="M232.33,156.95l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
-<path d="M419.67,190.54l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
-<path d="M607.00,133.43l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
+<path d="M45 284.00H607" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="288.00" fill="#000" text-anchor="end" font-size="13" font-weight="430">14%</text>
+<path d="M45 232.40H607" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="236.40" fill="#000" text-anchor="end" font-size="13" font-weight="430">15%</text>
+<path d="M45 180.80H607" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="184.80" fill="#000" text-anchor="end" font-size="13" font-weight="430">16%</text>
+<path d="M45 129.20H607" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="133.20" fill="#000" text-anchor="end" font-size="13" font-weight="430">17%</text>
+<path d="M45 77.60H607" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="81.60" fill="#000" text-anchor="end" font-size="13" font-weight="430">18%</text>
+<path d="M45 26.00H607" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="36.00" y="30.00" fill="#000" text-anchor="end" font-size="13" font-weight="430">19%</text>
+<text x="45.00" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">0</text>
+<text x="232.33" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">20</text>
+<text x="419.67" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">40</text>
+<text x="607.00" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">60</text>
+<text x="45.00" y="130.04" fill="#000" text-anchor="start" font-size="14" font-weight="620">16.73%</text>
+<path d="M419.67 119.53L607.00 59.06" stroke="#000" stroke-width="2.4"/>
+<text x="615.00" y="63.06" fill="#000" text-anchor="start" font-size="14" font-weight="620">18.36%</text>
+<circle cx="45.00" cy="143.04" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="419.67" cy="119.53" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="607.00" cy="59.06" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M45.00 250.54L232.33 183.35" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
+<path d="M232.33 183.35L419.67 132.96" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
+<path d="M419.67 132.96L607.00 96.01" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="615.00" y="100.01" fill="#000" text-anchor="start" font-size="14" font-weight="620">17.64%</text>
+<rect x="40.00" y="245.54" width="10" height="10" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<rect x="227.33" y="178.35" width="10" height="10" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<rect x="414.67" y="127.96" width="10" height="10" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<rect x="602.00" y="91.01" width="10" height="10" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<path d="M45.00 233.74L232.33 163.20" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>
+<path d="M232.33 163.20L419.67 196.79" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>
+<path d="M419.67 196.79L607.00 139.68" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>
+<text x="615.00" y="143.68" fill="#000" text-anchor="start" font-size="14" font-weight="620">16.80%</text>
+<path d="M45.00,227.49l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M232.33,156.95l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M419.67,190.54l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M607.00,133.43l6.25,6.25 -6.25,6.25 -6.25,-6.25Z" fill="#000" stroke="white" stroke-width="1.35"/>
 </svg>
 <svg class="plot narrow" viewBox="0 0 350 254" aria-hidden="true" fill="none">
-<path d="M35 220.00H291" stroke="#dfe4eb"/>
-<text x="26.00" y="224.00" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">14%</text>
-<path d="M35 181.20H291" stroke="#dfe4eb"/>
-<text x="26.00" y="185.20" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">15%</text>
-<path d="M35 142.40H291" stroke="#dfe4eb"/>
-<text x="26.00" y="146.40" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">16%</text>
-<path d="M35 103.60H291" stroke="#dfe4eb"/>
-<text x="26.00" y="107.60" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">17%</text>
-<path d="M35 64.80H291" stroke="#dfe4eb"/>
-<text x="26.00" y="68.80" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">18%</text>
-<path d="M35 26.00H291" stroke="#dfe4eb"/>
-<text x="26.00" y="30.00" fill="#586574" text-anchor="end" font-size="11.5" font-weight="430">19%</text>
-<text x="35.00" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">0</text>
-<text x="120.33" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">20</text>
-<text x="205.67" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">40</text>
-<text x="291.00" y="242.00" fill="#586574" text-anchor="middle" font-size="11.5" font-weight="430">60</text>
-<text x="35.00" y="101.01" fill="#245aca" text-anchor="start" font-size="12.5" font-weight="620">16.73%</text>
-<path d="M205.67 96.33L291.00 50.86" stroke="#245aca" stroke-width="2.4"/>
-<text x="299.00" y="54.86" fill="#245aca" text-anchor="start" font-size="12.5" font-weight="620">18.36%</text>
-<circle cx="35.00" cy="114.01" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="205.67" cy="96.33" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<circle cx="291.00" cy="50.86" r="4.3" fill="#245aca" stroke="white" stroke-width="1.35"/>
-<path d="M35.00 194.84L120.33 144.32" stroke="#137567" stroke-width="2.4"/>
-<path d="M120.33 144.32L205.67 106.43" stroke="#137567" stroke-width="2.4"/>
-<path d="M205.67 106.43L291.00 78.64" stroke="#137567" stroke-width="2.4"/>
-<text x="299.00" y="82.64" fill="#137567" text-anchor="start" font-size="12.5" font-weight="620">17.64%</text>
-<rect x="30.70" y="190.54" width="8.6" height="8.6" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<rect x="116.03" y="140.02" width="8.6" height="8.6" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<rect x="201.37" y="102.13" width="8.6" height="8.6" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<rect x="286.70" y="74.34" width="8.6" height="8.6" rx="1" fill="#137567" stroke="white" stroke-width="1.35"/>
-<path d="M35.00 182.21L120.33 129.16" stroke="#b54a18" stroke-width="2.4"/>
-<path d="M120.33 129.16L205.67 154.42" stroke="#b54a18" stroke-width="2.4"/>
-<path d="M205.67 154.42L291.00 111.48" stroke="#b54a18" stroke-width="2.4"/>
-<text x="299.00" y="115.48" fill="#b54a18" text-anchor="start" font-size="12.5" font-weight="620">16.80%</text>
-<path d="M35.00,176.84l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
-<path d="M120.33,123.79l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
-<path d="M205.67,149.05l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
-<path d="M291.00,106.11l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#b54a18" stroke="white" stroke-width="1.35"/>
+<path d="M35 220.00H291" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="224.00" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">14%</text>
+<path d="M35 181.20H291" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="185.20" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">15%</text>
+<path d="M35 142.40H291" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="146.40" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">16%</text>
+<path d="M35 103.60H291" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="107.60" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">17%</text>
+<path d="M35 64.80H291" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="68.80" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">18%</text>
+<path d="M35 26.00H291" stroke="#000" stroke-width=".8" stroke-dasharray="1 5"/>
+<text x="26.00" y="30.00" fill="#000" text-anchor="end" font-size="11.5" font-weight="430">19%</text>
+<text x="35.00" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">0</text>
+<text x="120.33" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">20</text>
+<text x="205.67" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">40</text>
+<text x="291.00" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">60</text>
+<text x="35.00" y="101.01" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">16.73%</text>
+<path d="M205.67 96.33L291.00 50.86" stroke="#000" stroke-width="2.4"/>
+<text x="299.00" y="54.86" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">18.36%</text>
+<circle cx="35.00" cy="114.01" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="205.67" cy="96.33" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="291.00" cy="50.86" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M35.00 194.84L120.33 144.32" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
+<path d="M120.33 144.32L205.67 106.43" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
+<path d="M205.67 106.43L291.00 78.64" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="299.00" y="82.64" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">17.64%</text>
+<rect x="30.70" y="190.54" width="8.6" height="8.6" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<rect x="116.03" y="140.02" width="8.6" height="8.6" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<rect x="201.37" y="102.13" width="8.6" height="8.6" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<rect x="286.70" y="74.34" width="8.6" height="8.6" rx="1" fill="white" stroke="#000" stroke-width="1.6"/>
+<path d="M35.00 182.21L120.33 129.16" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>
+<path d="M120.33 129.16L205.67 154.42" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>
+<path d="M205.67 154.42L291.00 111.48" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>
+<text x="299.00" y="115.48" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">16.80%</text>
+<path d="M35.00,176.84l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M120.33,123.79l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M205.67,149.05l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#000" stroke="white" stroke-width="1.35"/>
+<path d="M291.00,106.11l5.375,5.375 -5.375,5.375 -5.375,-5.375Z" fill="#000" stroke="white" stroke-width="1.35"/>
 </svg>
 </div>
 <div class="axis">Reinforcement learning steps</div>
