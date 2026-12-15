@@ -44,8 +44,8 @@ h1 {font-size:clamp(51px,4.2vw,60px)}
 .entry {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px 28px;text-decoration:none;font-size:clamp(22px,1.7vw,25px);line-height:1.4}
 .entry h1 {font:inherit;letter-spacing:normal}
 time {font-size:clamp(16px,1.25vw,18px);white-space:nowrap}
-article {font-size:calc(17.5px * var(--scale));line-height:1.58;max-width:680px}
-article h1 {font-size:calc(39px * var(--scale));max-width:15em}
+article {font-size:calc(17.5px * var(--scale));line-height:1.58}
+article h1 {font-size:calc(39px * var(--scale))}
 article time {display:block;margin:16px 0 40px}
 h2 {font-size:1.37em;margin:2em 0 .7em;letter-spacing:-.015em}
 h3 {font-size:1.17em;letter-spacing:-.01em;margin:1.8em 0 .8em}
@@ -54,6 +54,14 @@ ul {padding-left:1.2em}
 li + li {margin-top:.7em}
 blockquote {margin:1.5em 0;padding-left:1em;border-left:2px solid}
 hr {margin:2.6em 0;border:0;border-top:1px solid #000}
+@media (min-width:751px) {
+ article {font-size:clamp(19.425px,1.65vw,23.75px)}
+ article h1 {font-size:clamp(40px,3.6vw,50px)}
+ article .results table {font-size:.72em}
+ article figure {font-size:inherit}
+ article .legend, article .axis {font-size:.68em}
+ article .chart-title {font-size:.84em}
+}
 @media(max-width:750px) {
  body {width:calc(100% - 60px);padding-top:32px}
  .profile {gap:0 26px}
