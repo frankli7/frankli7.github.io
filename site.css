@@ -28,7 +28,7 @@ nav a {cursor:pointer;font-weight:400}
 nav {display:grid;gap:32px;align-items:baseline;grid-template-columns:2.85em 2.25em;justify-items:stretch;font-size:clamp(18px,1.35vw,20px)}
 nav [aria-current] {font-weight:630}
 @media (any-hover:hover) {
-  header a:not([aria-current]):hover, article a:hover, .entry:hover h1 {
+  header a:not([aria-current]):hover, .contact a:hover, article a:hover, .entry:hover h1 {
     font-style:italic;
   }
 }
@@ -39,7 +39,7 @@ h1,h2,h3 {font-weight:var(--weight);letter-spacing:var(--spacing);text-wrap:bala
 .profile h1 {font-size:38px;align-self:end;margin-bottom:clamp(16px,1.5vw,23px)}
 .profile p {font-size:18px;margin:0}
 .bio {line-height:1.4;max-width:none;text-wrap:balance;letter-spacing:-.009em}
-.contact {line-height:1.5;align-self:start;padding-top:clamp(21px,1.8vw,27px);overflow-wrap:anywhere}
+.contact {display:flex;flex-wrap:wrap;gap:4px 24px;line-height:1.5;align-self:start;padding-top:clamp(21px,1.8vw,27px);overflow-wrap:anywhere}
 .entry {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px 28px;text-decoration:none;font-size:clamp(22px,1.7vw,25px);line-height:1.4}
 .entry h1 {font:inherit;letter-spacing:normal}
 time {font-size:clamp(16px,1.25vw,18px);white-space:nowrap}
