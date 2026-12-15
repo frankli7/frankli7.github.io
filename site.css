@@ -18,31 +18,32 @@
 }
 * {box-sizing:border-box}
 html {color:#000;background:#fff;font-family:"STIX Two Text", Georgia, serif;font-weight:400;-webkit-text-size-adjust:100%}
-body {margin:0 auto;width:min(710px,100% - 96px);padding:clamp(36px,7vh,78px) 0 90px}
+body {margin:0 auto;width:min(100% - 96px,clamp(700px,66.6667%,960px));padding:clamp(32px,9svh,110px) 0 90px}
 ::selection {background:#000;color:#fff}
 a {color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
-a:hover {text-decoration-thickness:2px}
 :focus-visible {outline:2px solid;outline-offset:4px}
-header,nav {display:flex;align-items:baseline}
-header {justify-content:space-between}
-header a {text-decoration:none;display:block;font-size:calc(16px * var(--scale));line-height:24px;padding:12px 0 17px}
-nav {gap:32px}
-nav [aria-current] {font-weight:var(--weight)}
-header a:not([aria-current]):hover {text-decoration:underline 1px}
-.author {font-weight:var(--weight)}
-main {margin-top:clamp(44px,8vh,72px)}
-.profile {display:grid;grid-template-columns:1fr 27.5%;grid-template-rows:auto auto auto;gap:0 40px;align-items:center}
-.profile img {display:block;grid-column:2;grid-row:1/4;width:100%;height:auto;border-radius:3px}
+header {display:flex;align-items:baseline;border-bottom:1px solid}
+header a {text-decoration:none;display:block;font-size:clamp(18px,1.35vw,20px);line-height:24px;padding:12px 0 17px}
+nav a {cursor:pointer;font-weight:400}
+nav {display:grid;gap:32px;align-items:baseline;grid-template-columns:2.85em 2.25em;justify-items:stretch;font-size:clamp(18px,1.35vw,20px)}
+nav [aria-current] {font-weight:630}
+@media (any-hover:hover) {
+  header a:not([aria-current]):hover, article a:hover, .entry:hover h1 {
+    font-style:italic;
+  }
+}
+main {margin-top:clamp(42px,8svh,88px)}
+.profile {display:grid;grid-template-columns:1fr 26%;gap:0 40px;align-items:center}
+.profile img {display:block;grid-column:2;width:100%;height:auto;border-radius:3px}
 h1,h2,h3 {font-weight:var(--weight);letter-spacing:var(--spacing);text-wrap:balance;margin:0;line-height:1.15}
-h1 {font-size:calc(46px * var(--scale))}
-.profile h1 {align-self:end;margin-bottom:17px}
+h1 {font-size:clamp(51px,4.2vw,60px)}
+.profile h1 {align-self:end;margin-bottom:clamp(16px,1.5vw,23px)}
 .profile p {margin:0}
-.bio {font-size:calc(20px * var(--scale));line-height:1.4;max-width:390px;text-wrap:balance;letter-spacing:-.009em}
-.contact {font-size:calc(16px * var(--scale));line-height:1.5;align-self:start;padding-top:22px;overflow-wrap:anywhere}
-.entry {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 28px;text-decoration:none;font-size:calc(20px * var(--scale));margin-top:38px;line-height:1.4}
-.entry span {text-wrap:balance}
-.entry:hover span {text-decoration:underline 1px;text-underline-offset:.2em}
-time {font-size:calc(15px * var(--scale));white-space:nowrap}
+.bio {font-size:clamp(22px,1.7vw,25px);line-height:1.4;max-width:none;text-wrap:balance;letter-spacing:-.009em}
+.contact {font-size:clamp(18px,1.35vw,20px);line-height:1.5;align-self:start;padding-top:clamp(21px,1.8vw,27px);overflow-wrap:anywhere}
+.entry {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px 28px;text-decoration:none;font-size:clamp(22px,1.7vw,25px);line-height:1.4}
+.entry h1 {font:inherit;letter-spacing:normal}
+time {font-size:clamp(16px,1.25vw,18px);white-space:nowrap}
 article {font-size:calc(17.5px * var(--scale));line-height:1.58;max-width:680px}
 article h1 {font-size:calc(39px * var(--scale));max-width:15em}
 article time {display:block;margin:16px 0 40px}
@@ -63,30 +64,34 @@ hr {margin:2.6em 0;border:0;border-top:1px solid #000}
  .contact {font-size:calc(15px * var(--scale))}
 }
 @media(max-width:560px) {
- body {width:calc(100% - 44px);padding-top:20px}
+ body {width:calc(100% - 44px);padding-top:clamp(20px,4svh,42px)}
  nav {gap:26px}
  main {margin-top:38px}
  header a {padding-bottom:12px}
  .profile {grid-template-columns:1fr 29%;gap:0 15px}
+ .intro {display:contents}
  .profile img {grid-row:1;grid-column:2}
  .profile h1 {font-size:calc(clamp(34px,10.5vw,45px) * var(--scale));margin:0;align-self:center}
  .profile p {grid-column:1/-1}
  .bio {padding-top:26px;max-width:340px}
  .contact {padding-top:15px}
- .entry {flex-direction:column;margin-top:28px}
- .archive h1 {font-size:calc(36px * var(--scale))}
+ .entry {grid-template-columns:1fr}
  article {font-size:calc(16.5px * var(--scale))}
  article h1 {font-size:calc(29px * var(--scale))}
 }
 @media(min-width:561px){
   .profile{min-height:205px;align-content:center}
 }
+@media(max-width:374px){
+  .entry h1 {max-width:14em}
+}
 @media(max-width:359px){
+  figure .chart-title {font-size:.875rem;letter-spacing:-.01em}
   .results table {font-size:.7rem}
   .results th,.results td {padding-inline:.16em}
 }
 
-.results { overflow: auto; margin: 1.8em 0 .65em; }
+.results { overflow: auto; margin: 1.8em 0; }
 table, figure { font-variant-numeric: tabular-nums; font-size: .875rem; line-height: 1.5; }
 table { width: 100%; border-collapse: collapse; border-color: #000; border-block: 1px solid; }
 th, td { padding: .6em .5em; text-align: right; }
@@ -96,7 +101,6 @@ thead th { font-weight: 580; vertical-align: bottom; text-wrap: balance; }
 thead { border-bottom: 1px solid; }
 tbody th { font-weight: 400; }
 tbody tr:last-child { border-top: 1px solid; }
-.results + p { font-size: .875rem; }
 
 figure { margin: 2.4rem 0; }
 .chart-title { font-size: 1rem; font-weight: 600; text-wrap: balance; }

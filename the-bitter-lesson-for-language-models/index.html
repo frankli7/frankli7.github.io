@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://frankli7.github.io/the-bitter-lesson-for-language-models/">
   <link rel="icon" href="data:,">
   <link rel="preload" href="../fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.css?v=6">
+  <link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
   <header>
@@ -16,7 +16,6 @@
       <a href="../">Home</a>
       <a id="blog" href="../blog/" aria-current="location">Blog</a>
     </nav>
-    <a class="author" href="../">Frank Li</a>
   </header>
 <main>
 <article>
@@ -67,17 +66,11 @@
 <text x="521.78" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">140</text>
 <text x="589.89" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">160</text>
 <text x="658.00" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">180</text>
-<path d="M457.07 38V284" stroke="#000" stroke-dasharray="5 5"/>
-<text x="451.07" y="199.96" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">Turn limit raised</text>
-<text x="451.07" y="214.96" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">5,120 → 7,680 tokens</text>
-<path d="M593.29 38V284" stroke="#000" stroke-dasharray="5 5"/>
-<text x="587.29" y="142.08" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">Curriculum</text>
-<text x="587.29" y="157.08" fill="#000" text-anchor="end" font-size="12.5" font-weight="430">changed</text>
 <text x="57.00" y="268.62" fill="#000" text-anchor="start" font-size="14" font-weight="620">1.82%</text>
 <path d="M45.00 257.62L113.11 219.94" stroke="#000" stroke-width="2.4"/>
 <path d="M113.11 219.94L181.22 175.66" stroke="#000" stroke-width="2.4"/>
-<path d="M181.22 175.66L249.33 155.88" stroke="#000" stroke-width="2.4"/>
-<path d="M249.33 155.88L317.44 127.61" stroke="#000" stroke-width="2.4"/>
+<path d="M181.22 175.66L249.33 155.87" stroke="#000" stroke-width="2.4"/>
+<path d="M249.33 155.87L317.44 127.61" stroke="#000" stroke-width="2.4"/>
 <path d="M317.44 127.61L385.56 107.83" stroke="#000" stroke-width="2.4"/>
 <path d="M385.56 107.83L453.67 78.62" stroke="#000" stroke-width="2.4"/>
 <path d="M453.67 78.62L521.78 69.20" stroke="#000" stroke-width="2.4"/>
@@ -87,7 +80,7 @@
 <circle cx="45.00" cy="257.62" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="113.11" cy="219.94" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="181.22" cy="175.66" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
-<circle cx="249.33" cy="155.88" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="249.33" cy="155.87" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="317.44" cy="127.61" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="385.56" cy="107.83" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="453.67" cy="78.62" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
@@ -116,12 +109,6 @@
 <text x="269.11" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">140</text>
 <text x="302.56" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">160</text>
 <text x="336.00" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">180</text>
-<path d="M237.34 38V220" stroke="#000" stroke-dasharray="5 5"/>
-<text x="231.34" y="157.05" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">Turn limit raised</text>
-<text x="231.34" y="172.05" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">5,120 → 7,680 tokens</text>
-<path d="M304.23 38V220" stroke="#000" stroke-dasharray="5 5"/>
-<text x="298.23" y="114.22" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">Curriculum</text>
-<text x="298.23" y="129.22" fill="#000" text-anchor="end" font-size="11.0" font-weight="430">changed</text>
 <text x="47.00" y="211.48" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">1.82%</text>
 <path d="M35.00 200.48L68.44 172.60" stroke="#000" stroke-width="2.4"/>
 <path d="M68.44 172.60L101.89 139.85" stroke="#000" stroke-width="2.4"/>
@@ -146,7 +133,6 @@
 </svg>
 </div>
 <div class="axis">Reinforcement learning steps</div>
-<figcaption>192 validation problems with eight attempts each at every checkpoint. Step 0 used standalone evaluation. Later scores were collected during training.</figcaption>
 </figure>
 <h3 id="the-first-round-of-learning">The First Round of Learning</h3>
 <p>The first round of post-training produced the model checkpoint at step 180 and a collection of successful and unsuccessful trajectories across all 24 worlds. I tested two approaches to learning from this experience: learning directly from the trajectories and distilling the post-trained policy.</p>
@@ -202,7 +188,7 @@
 </div>
 
 
-<p><em>Random guessing yields 25% accuracy on these four-choice questions.</em></p>
+<p>All three models achieve similar average accuracy on the causal probes. While the results provide limited evidence that mid-training led to a stronger causal understanding of the environments, the model achieved accuracy comparable to that of the step 180 checkpoint through mid-training alone.</p>
 <h3 id="the-second-round-of-search">The Second Round of Search</h3>
 <p>I then conducted a second round of post-training to evaluate whether the models could leverage what they learned from the experiences or from the teacher policy. As a baseline, I continued reinforcement learning from the step 180 checkpoint. All three models underwent 60 updates on the same 1,440 new training prompts in the same order, with identical token budgets.</p>
 <figure>
@@ -226,10 +212,13 @@
 <text x="232.33" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">20</text>
 <text x="419.67" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">40</text>
 <text x="607.00" y="306.00" fill="#000" text-anchor="middle" font-size="13" font-weight="430">60</text>
-<text x="45.00" y="130.04" fill="#000" text-anchor="start" font-size="14" font-weight="620">16.73%</text>
+<text x="45.00" y="117.04" fill="#000" text-anchor="middle" font-size="14" font-weight="620">16.73%</text>
+<path d="M45.00 143.04L232.33 52.34" stroke="#000" stroke-width="2.4"/>
+<path d="M232.33 52.34L419.67 119.53" stroke="#000" stroke-width="2.4"/>
 <path d="M419.67 119.53L607.00 59.06" stroke="#000" stroke-width="2.4"/>
 <text x="615.00" y="63.06" fill="#000" text-anchor="start" font-size="14" font-weight="620">18.36%</text>
 <circle cx="45.00" cy="143.04" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="232.33" cy="52.34" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="419.67" cy="119.53" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="607.00" cy="59.06" r="5" fill="#000" stroke="white" stroke-width="1.35"/>
 <path d="M45.00 250.54L232.33 183.35" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
@@ -266,10 +255,13 @@
 <text x="120.33" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">20</text>
 <text x="205.67" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">40</text>
 <text x="291.00" y="242.00" fill="#000" text-anchor="middle" font-size="11.5" font-weight="430">60</text>
-<text x="35.00" y="101.01" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">16.73%</text>
+<text x="35.00" y="91.01" fill="#000" text-anchor="middle" font-size="12.5" font-weight="620">16.73%</text>
+<path d="M35.00 114.01L120.33 45.80" stroke="#000" stroke-width="2.4"/>
+<path d="M120.33 45.80L205.67 96.33" stroke="#000" stroke-width="2.4"/>
 <path d="M205.67 96.33L291.00 50.86" stroke="#000" stroke-width="2.4"/>
 <text x="299.00" y="54.86" fill="#000" text-anchor="start" font-size="12.5" font-weight="620">18.36%</text>
 <circle cx="35.00" cy="114.01" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
+<circle cx="120.33" cy="45.80" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="205.67" cy="96.33" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
 <circle cx="291.00" cy="50.86" r="4.3" fill="#000" stroke="white" stroke-width="1.35"/>
 <path d="M35.00 194.84L120.33 144.32" stroke="#000" stroke-width="2" stroke-dasharray="8 4"/>
@@ -291,14 +283,12 @@
 </svg>
 </div>
 <div class="axis">Reinforcement learning steps</div>
-<figcaption>Step 20 pending for mid-training on experiences. Only complete evaluations are shown. The experience model was evaluated separately in vLLM. Continued RL and OPD were evaluated in veRL.</figcaption>
 </figure>
-<p>The model mid-trained on experiences started 2.08 percentage points ahead of continued reinforcement learning and finished 0.72 points ahead. It led both continued reinforcement learning and on-policy distillation in pass@1 at steps 0, 40, and 60.</p>
-
-
+<p>Before undergoing any reinforcement learning, the mid-trained model outperformed the step 180 checkpoint by 2.08 percentage points in pass@1. Mid-training on distilled notes and successful trajectories provided a strong initialization for subsequent post-training. The mid-trained model led both continued reinforcement learning and on-policy distillation at every evaluated checkpoint.</p>
 <h2 id="the-bigger-picture">The Bigger Picture</h2>
 <p>This small-scale experiment was motivated by the hypothesis that pre-training primarily scales learning, while post-training primarily scales search. As we scale pre-training with more compute, better data, and improved architectures, the models can develop stronger intuitions and a deeper causal understanding of the world. With a robust post-training pipeline, models can leverage these improved priors to tackle increasingly complex tasks, explore more real-world environments, and acquire new knowledge. These new experiences can then serve as a target for predictive learning in the next iteration of pre-training or mid-training.</p>
 <p>One can imagine this feedback loop extending to longer-horizon tasks across many domains, where models begin to discover or deduce knowledge beyond what is available in the pre-training data and potentially beyond the limits of human efforts. How best to distill the knowledge acquired through these experiences into synthetic training data remains an open question. Ultimately, what a model discovers through search in one iteration could become part of its intuition in the next.</p>
+<p>This feedback loop offers a perspective on the existing paradigm of language model training at the frontier level. Viewed through this lens, I believe that current advances in model architectures, training methods, compute, and data can directly enable continual self-improvement and possibly lead to recursive self-improvement in the near future.</p>
 <hr />
 <h2 id="appendix">Appendix</h2>
 <h3 id="training-data">Training Data</h3>
@@ -311,6 +301,8 @@
 <li><strong>Mid-training followed by SFT</strong> uses general text and distilled notes for mid-training, then successful trajectories and Dolci examples for supervised fine-tuning.</li>
 <li><strong>Mid-training without notes</strong> keeps the same successful trajectories and replaces the distilled notes with an equal number of general text tokens.</li>
 </ul>
+<h3 id="code-availability">Code Availability</h3>
+<p>I'm finishing the code for these experiments and plan to share it on GitHub soon.</p>
 </article>
 </main>
 </body>
