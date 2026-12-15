@@ -24,11 +24,11 @@ a {color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover {text-decoration-thickness:2px}
 :focus-visible {outline:2px solid;outline-offset:4px}
 header,nav {display:flex;align-items:baseline}
-header {justify-content:space-between;border-bottom:1px solid}
+header {justify-content:space-between}
 header a {text-decoration:none;display:block;font-size:calc(16px * var(--scale));line-height:24px;padding:12px 0 17px}
 nav {gap:32px}
-nav [aria-current] {box-shadow:0 2px #000;font-weight:var(--weight)}
-header a:hover{text-decoration:underline 1px}
+nav [aria-current] {font-weight:var(--weight)}
+header a:not([aria-current]):hover {text-decoration:underline 1px}
 .author {font-weight:var(--weight)}
 main {margin-top:clamp(44px,8vh,72px)}
 .profile {display:grid;grid-template-columns:1fr 27.5%;grid-template-rows:auto auto auto;gap:0 40px;align-items:center}
@@ -40,8 +40,8 @@ h1 {font-size:calc(46px * var(--scale))}
 .bio {font-size:calc(20px * var(--scale));line-height:1.4;max-width:390px;text-wrap:balance;letter-spacing:-.009em}
 .contact {font-size:calc(16px * var(--scale));line-height:1.5;align-self:start;padding-top:22px;overflow-wrap:anywhere}
 .entry {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 28px;text-decoration:none;font-size:calc(20px * var(--scale));margin-top:38px;line-height:1.4}
-.entry span {text-decoration:underline 1px;text-underline-offset:.2em;text-wrap:balance}
-.entry:hover span {text-decoration-thickness:2px}
+.entry span {text-wrap:balance}
+.entry:hover span {text-decoration:underline 1px;text-underline-offset:.2em}
 time {font-size:calc(15px * var(--scale));white-space:nowrap}
 article {font-size:calc(17.5px * var(--scale));line-height:1.58;max-width:680px}
 article h1 {font-size:calc(39px * var(--scale));max-width:15em}
